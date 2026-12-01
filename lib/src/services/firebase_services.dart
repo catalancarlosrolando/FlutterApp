@@ -473,6 +473,7 @@ Stream<List<Map<String, dynamic>>> streamCatalogoEjercicios() {
           return {
             'id': doc.id,
             'name': data['name'] ?? '',
+            'group': data['group'] ?? '',
             'image': data['image'] ?? '',
             'time': data['tiempo'] ?? '',
             'description': data['description'] ?? '',

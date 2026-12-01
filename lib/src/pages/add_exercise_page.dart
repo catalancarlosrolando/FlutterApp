@@ -54,11 +54,17 @@ class _AddExercisePageState extends State<AddExercisePage> {
       final rawSeries = edit['series'];
       if (rawSeries is List && rawSeries.isNotEmpty) {
         for (var s in rawSeries) {
-          final map = s is Map ? Map<String, dynamic>.from(s) : <String, dynamic>{};
+          final map = s is Map
+              ? Map<String, dynamic>.from(s)
+              : <String, dynamic>{};
           final reps = map['reps']?.toString() ?? '10';
-          final peso = (map['peso'] ?? map['weight'] ?? map['weigth'])?.toString() ?? '40';
+          final peso =
+              (map['peso'] ?? map['weight'] ?? map['weigth'])?.toString() ??
+              '40';
           final unit = map['unit']?.toString() ?? 'kg';
-          _seriesList.add(SerieConfigItem(reps: reps, peso: peso, pesoUnit: unit));
+          _seriesList.add(
+            SerieConfigItem(reps: reps, peso: peso, pesoUnit: unit),
+          );
         }
       } else {
         final seriesCount = int.tryParse(edit['series']?.toString() ?? '') ?? 4;
@@ -66,7 +72,8 @@ class _AddExercisePageState extends State<AddExercisePage> {
         final pStr = edit['peso']?.toString() ?? '40 kg';
         final partes = pStr.trim().split(' ');
         final pesoVal = partes.isNotEmpty ? partes.first : '40';
-        final unitVal = partes.length > 1 && (partes[1] == 'lbs' || partes[1] == 'kg')
+        final unitVal =
+            partes.length > 1 && (partes[1] == 'lbs' || partes[1] == 'kg')
             ? partes[1]
             : 'kg';
 
@@ -163,25 +170,37 @@ class _AddExercisePageState extends State<AddExercisePage> {
           final rawSeries = decoded['series'];
           if (rawSeries is List && rawSeries.isNotEmpty) {
             for (var s in rawSeries) {
-              final map = s is Map ? Map<String, dynamic>.from(s) : <String, dynamic>{};
+              final map = s is Map
+                  ? Map<String, dynamic>.from(s)
+                  : <String, dynamic>{};
               final reps = map['reps']?.toString() ?? '10';
-              final peso = (map['peso'] ?? map['weight'] ?? map['weigth'])?.toString() ?? '40';
+              final peso =
+                  (map['peso'] ?? map['weight'] ?? map['weigth'])?.toString() ??
+                  '40';
               final unit = map['unit']?.toString() ?? 'kg';
-              _seriesList.add(SerieConfigItem(reps: reps, peso: peso, pesoUnit: unit));
+              _seriesList.add(
+                SerieConfigItem(reps: reps, peso: peso, pesoUnit: unit),
+              );
             }
           } else {
-            final seriesCount = int.tryParse(decoded['series']?.toString() ?? '') ?? 4;
+            final seriesCount =
+                int.tryParse(decoded['series']?.toString() ?? '') ?? 4;
             final repsStr = decoded['reps']?.toString() ?? '10';
             final pStr = decoded['peso']?.toString() ?? '40 kg';
             final partes = pStr.trim().split(' ');
             final pesoVal = partes.isNotEmpty ? partes.first : '40';
-            final unitVal = partes.length > 1 && (partes[1] == 'lbs' || partes[1] == 'kg')
+            final unitVal =
+                partes.length > 1 && (partes[1] == 'lbs' || partes[1] == 'kg')
                 ? partes[1]
                 : 'kg';
 
             for (int i = 0; i < seriesCount; i++) {
               _seriesList.add(
-                SerieConfigItem(reps: repsStr, peso: pesoVal, pesoUnit: unitVal),
+                SerieConfigItem(
+                  reps: repsStr,
+                  peso: pesoVal,
+                  pesoUnit: unitVal,
+                ),
               );
             }
           }
@@ -229,9 +248,7 @@ class _AddExercisePageState extends State<AddExercisePage> {
 
     if (_seriesList.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Agrega al menos una serie al ejercicio'),
-        ),
+        const SnackBar(content: Text('Agrega al menos una serie al ejercicio')),
       );
       return;
     }
@@ -251,7 +268,10 @@ class _AddExercisePageState extends State<AddExercisePage> {
       };
     }).toList();
 
-    final repsSummary = seriesArray.map((s) => s['reps'].toString()).toSet().join('-');
+    final repsSummary = seriesArray
+        .map((s) => s['reps'].toString())
+        .toSet()
+        .join('-');
     final pesoSummary = seriesArray.isNotEmpty
         ? '${seriesArray.first['peso']} ${seriesArray.first['unit']}'
         : '0 kg';
@@ -259,6 +279,7 @@ class _AddExercisePageState extends State<AddExercisePage> {
     final ejercicioFinal = <String, dynamic>{
       'id': _ejercicio!['id'],
       'name': _ejercicio!['name'],
+      'group': _ejercicio!['group'],
       'image': _ejercicio!['image'],
       'tiempo': _ejercicio!['tiempo'],
       'series': seriesArray,

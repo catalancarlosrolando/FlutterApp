@@ -187,3 +187,53 @@ String? exerciseImage(List<Map<String, dynamic>> historial, String id) {
   }
   return null;
 }
+
+// ── Grupos musculares canónicos ───────────────────────────────
+
+/// Grupos musculares reconocidos (en minúsculas normalizados).
+const List<String> kMuscleGroups = [
+  'Bíceps',
+  'Tríceps',
+  'Pecho',
+  'Espalda',
+  'Piernas',
+  'Abdominales',
+];
+
+/// Resultado del pie chart: grupo → volumen total (Σ weight × reps).
+Map<String, double> computeGroupVolume(
+  List<Map<String, dynamic>> historial,
+) {
+  final map = <String, double>{};
+
+  for (final sesion in historial) {
+    // El grupo puede venir en la sesión directamente o en cada ejercicio.
+    // Intentamos el campo 'ejercicioGrupo' (guardado al registrar historial)
+    // y, si no existe, usamos 'group' del ejercicio embebido.
+    final rawGroup =
+        (sesion['ejercicioGrupo'] ?? sesion['group'] ?? '').toString().trim();
+
+    // Normalización tolerante: busca el grupo canónico ignorando mayúsculas/acentos
+    String grupo = 'Otros';
+    for (final g in kMuscleGroups) {
+      if (g.toLowerCase() == rawGroup.toLowerCase()) {
+        grupo = g;
+        break;
+      }
+    }
+
+    double vol = 0;
+    final raw = sesion['series'];
+    if (raw is List) {
+      for (final serie in raw.cast<Map<String, dynamic>>()) {
+        vol += _toDouble(serie['weight']) * _toDouble(serie['reps']);
+      }
+    }
+
+    if (vol > 0) {
+      map[grupo] = (map[grupo] ?? 0) + vol;
+    }
+  }
+
+  return map;
+}

@@ -27,6 +27,24 @@ class OrmLineChart extends StatelessWidget {
       height: 220,
       child: LineChart(
         LineChartData(
+          lineTouchData: LineTouchData(
+            touchTooltipData: LineTouchTooltipData(
+              getTooltipColor: (spot) => colors.onSurface,
+              getTooltipItems: (touchedSpots) {
+                return touchedSpots.map((spot) {
+                  final orm = spot.y.round();
+                  return LineTooltipItem(
+                    '$orm kg',
+                    TextStyle(
+                      color: colors.primary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
+                  );
+                }).toList();
+              },
+            ),
+          ),
           minX: 0,
           maxX: (sessions.length - 1).toDouble().clamp(1, double.infinity),
           minY: (minValue - padding).clamp(0, double.infinity),
@@ -65,10 +83,7 @@ class OrmLineChart extends StatelessWidget {
                     meta: meta,
                     child: Text(
                       '${date.day}/${date.month}',
-                      style: TextStyle(
-                        color: colors.onSurfaceVariant,
-                        fontSize: 10,
-                      ),
+                      style: TextStyle(color: colors.onSurface, fontSize: 10),
                     ),
                   );
                 },

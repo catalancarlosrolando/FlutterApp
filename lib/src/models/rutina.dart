@@ -12,12 +12,31 @@ class ExerciseSet {
     required this.weigth,
   });
 
-  factory ExerciseSet.fromMap(Map<String, dynamic> map, [int fallbackSetNumber = 1]) {
+  factory ExerciseSet.fromMap(
+    Map<String, dynamic> map, [
+    int fallbackSetNumber = 1,
+  ]) {
     return ExerciseSet(
-      setNumber: (map['set'] ?? map['setNumber'] as num?)?.toInt() ?? fallbackSetNumber,
-      reps: (map['reps'] as num?)?.toInt() ?? int.tryParse(map['reps']?.toString() ?? '') ?? 10,
-      weigth: (map['peso'] ?? map['weight'] ?? map['weigth'] as num?)?.toDouble() ??
-          double.tryParse(RegExp(r'[\d.]+').firstMatch(map['peso']?.toString() ?? map['weight']?.toString() ?? '')?.group(0) ?? '') ?? 0.0,
+      setNumber:
+          (map['set'] ?? map['setNumber'] as num?)?.toInt() ??
+          fallbackSetNumber,
+      reps:
+          (map['reps'] as num?)?.toInt() ??
+          int.tryParse(map['reps']?.toString() ?? '') ??
+          10,
+      weigth:
+          (map['peso'] ?? map['weight'] ?? map['weigth'] as num?)?.toDouble() ??
+          double.tryParse(
+            RegExp(r'[\d.]+')
+                    .firstMatch(
+                      map['peso']?.toString() ??
+                          map['weight']?.toString() ??
+                          '',
+                    )
+                    ?.group(0) ??
+                '',
+          ) ??
+          0.0,
     );
   }
 
@@ -36,6 +55,7 @@ class ExerciseSet {
 class Exercise {
   final String id;
   final String name;
+  final String group;
   final String image;
   final String time;
   final String description;
@@ -51,6 +71,7 @@ class Exercise {
     required this.name,
     this.image = '',
     this.time = '',
+    this.group = "",
     this.description = '',
     this.completed = false,
     this.series,
@@ -68,7 +89,9 @@ class Exercise {
       sList = rawSeries.asMap().entries.map((e) {
         final val = e.value is Map<String, dynamic>
             ? e.value as Map<String, dynamic>
-            : (e.value is Map ? Map<String, dynamic>.from(e.value as Map) : <String, dynamic>{});
+            : (e.value is Map
+                  ? Map<String, dynamic>.from(e.value as Map)
+                  : <String, dynamic>{});
         return ExerciseSet.fromMap(val, e.key + 1);
       }).toList();
       sCount = sList.length;
@@ -81,14 +104,19 @@ class Exercise {
     return Exercise(
       id: (map['id'] as String?) ?? '',
       name: (map['name'] as String?) ?? '',
+      group: (map['group'] as String?) ?? '',
       image: (map['image'] as String?) ?? '',
       time: (map['tiempo'] as String?) ?? '',
       description: (map['description'] as String?) ?? '',
       completed: (map['finalizado'] as bool?) ?? false,
       series: sCount,
       seriesList: sList,
-      reps: (map['reps'] as num?)?.toInt() ?? int.tryParse(map['reps']?.toString() ?? ''),
-      weigth: (map['peso'] as num?)?.toDouble() ?? (map['weigth'] as num?)?.toDouble(),
+      reps:
+          (map['reps'] as num?)?.toInt() ??
+          int.tryParse(map['reps']?.toString() ?? ''),
+      weigth:
+          (map['peso'] as num?)?.toDouble() ??
+          (map['weigth'] as num?)?.toDouble(),
       rest: (map['descanso'] as num?)?.toInt(),
     );
   }
@@ -97,6 +125,7 @@ class Exercise {
     return {
       'id': id,
       'name': name,
+      'group': group,
       'image': image,
       'tiempo': time,
       'description': description,
@@ -113,6 +142,7 @@ class Exercise {
   Exercise copyWith({
     String? id,
     String? name,
+    String? group,
     String? image,
     String? time,
     String? description,
@@ -126,6 +156,7 @@ class Exercise {
     return Exercise(
       id: id ?? this.id,
       name: name ?? this.name,
+      group: group ?? this.group,
       image: image ?? this.image,
       time: time ?? this.time,
       description: description ?? this.description,

@@ -65,19 +65,58 @@ class Exercise extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // badge del
                       Row(
+                        mainAxisAlignment: .end,
                         children: [
-                          Expanded(
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.primary,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                             child: Text(
-                              exercise['name'] ?? '',
+                              (exercise['group'] ?? 'nada')
+                                  .toString()
+                                  .toUpperCase(),
                               style: TextStyle(
-                                color: colors.onSurface,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13.0,
+                                color: colors.onPrimary,
+                                fontSize: 10,
+                                //fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),
-                          if (isFinalizado) ...[
+                        ],
+                      ),
+                      //Titulo del Ejercicio
+                      Text(
+                        exercise['name'] ?? '',
+                        style: TextStyle(
+                          color: colors.onSurface,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13.0,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      IconText(
+                        icon: Icons.timer,
+                        text:
+                            "${exercise['series'] is List ? (exercise['series'] as List).length : exercise['series']} series",
+                      ),
+                      IconText(
+                        icon: Icons.loop,
+                        text: "${exercise['reps']} reps",
+                      ),
+                      IconText(
+                        icon: Icons.timer,
+                        text: "Descanso: ${exercise['descanso']} ",
+                      ),
+                      if (isFinalizado)
+                        Row(
+                          children: [
                             Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
@@ -101,7 +140,7 @@ class Exercise extends StatelessWidget {
                                   ),
                                   SizedBox(width: 4),
                                   Text(
-                                    'Completado',
+                                    'Finalizado',
                                     style: TextStyle(
                                       color: Colors.green,
                                       fontSize: 11,
@@ -113,6 +152,10 @@ class Exercise extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                           ],
+                        ),
+                      Row(
+                        mainAxisAlignment: .end,
+                        children: [
                           IconButton(
                             icon: const Icon(Icons.qr_code_2),
                             tooltip: 'Compartir ejercicio con QR',
@@ -125,20 +168,6 @@ class Exercise extends StatelessWidget {
                                 ExerciseQrDialog.show(context, exercise),
                           ),
                         ],
-                      ),
-                      const SizedBox(height: 4),
-                      IconText(
-                        icon: Icons.timer,
-                        text: "${exercise['series'] is List ? (exercise['series'] as List).length : exercise['series']} series",
-                      ),
-                      IconText(
-                        icon: Icons.loop,
-                        text: "${exercise['reps']} reps",
-                      ),
-                      IconText(icon: Icons.add, text: "${exercise['peso']} "),
-                      IconText(
-                        icon: Icons.timer,
-                        text: "Descanso: ${exercise['descanso']} ",
                       ),
                     ],
                   ),
