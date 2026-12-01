@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/src/components/statistics/group_pie_chart.dart';
 import 'package:flutter_application/src/components/statistics/orm_line_chart.dart';
 import 'package:flutter_application/src/components/statistics/scatter_weight_reps_chart.dart';
 import 'package:flutter_application/src/components/statistics/weekly_volume_bar_chart.dart';
@@ -94,6 +95,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
     final weeklyVolumes = computeWeeklyVolume(exerciseHistory);
     final ormSessions = computeSessionORM(exerciseHistory);
     final setPoints = computeScatterPoints(exerciseHistory);
+    final groupVolumes = computeGroupVolume(filteredHistory);
     final totalVolume = weeklyVolumes.fold<double>(
       0,
       (total, week) => total + week.volume,
@@ -198,6 +200,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
           title: 'Peso y repeticiones',
           subtitle: 'Cada punto representa una serie registrada',
           child: ScatterWeightRepsChart(points: setPoints),
+        ),
+        _ChartCard(
+          title: 'Distribución por grupo muscular',
+          subtitle: 'Volumen (kg·reps) según grupo de ejercicio',
+          child: GroupPieChart(groupVolumes: groupVolumes),
         ),
       ],
     );

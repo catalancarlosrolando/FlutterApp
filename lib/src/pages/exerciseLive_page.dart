@@ -224,6 +224,7 @@ class _ExerciseLivePageState extends State<ExerciseLivePage> {
       'ejercicioId': widget.exercise['id'] ?? '',
       'ejercicioNombre': widget.exercise['name'] ?? 'Ejercicio',
       'ejercicioImage': widget.exercise['image'] ?? '',
+      'ejercicioGrupo': widget.exercise['group'] ?? '',
       'rutinaId': widget.rutinaId ?? '',
       'duracionSegundos': _workoutElapsedSeconds,
       'totalSeries': _sets.length,

@@ -27,7 +27,12 @@ class WeeklyVolumeBarChart extends StatelessWidget {
           maxY: maxVolume == 0 ? 1 : maxVolume * 1.2,
           gridData: const FlGridData(show: false),
           borderData: FlBorderData(show: false),
-          barTouchData: BarTouchData(enabled: true),
+          barTouchData: BarTouchData(
+            enabled: true,
+            touchTooltipData: BarTouchTooltipData(
+              getTooltipColor: (group) => colors.onSurface,
+            ),
+          ),
           titlesData: FlTitlesData(
             topTitles: const AxisTitles(
               sideTitles: SideTitles(showTitles: false),
@@ -52,10 +57,7 @@ class WeeklyVolumeBarChart extends StatelessWidget {
                     meta: meta,
                     child: Text(
                       '${date.day}/${date.month}',
-                      style: TextStyle(
-                        color: colors.onSurfaceVariant,
-                        fontSize: 10,
-                      ),
+                      style: TextStyle(color: colors.onSurface, fontSize: 10),
                     ),
                   );
                 },
