@@ -217,9 +217,6 @@ class _ExerciseLivePageState extends State<ExerciseLivePage> {
       return;
     }
 
-    final mins = (_workoutElapsedSeconds ~/ 60).toString().padLeft(2, '0');
-    final secs = (_workoutElapsedSeconds % 60).toString().padLeft(2, '0');
-
     final sesionData = <String, dynamic>{
       'ejercicioId': widget.exercise['id'] ?? '',
       'ejercicioNombre': widget.exercise['name'] ?? 'Ejercicio',

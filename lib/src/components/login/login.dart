@@ -80,6 +80,7 @@ class _LoginState extends State<Login> {
     }
   }
 
+  //este metodo no es necesario.
   Future<void> _maybeOfferBiometric({
     required String uid,
     required String email,
@@ -177,13 +178,19 @@ class _LoginState extends State<Login> {
         return;
       }
 
+      widget.authGate.markBiometricUnlocked();
       await AuthService.instance.signInWithEmail(
         email: creds.email,
         password: creds.password,
       );
-      widget.authGate.markBiometricUnlocked();
     } on AuthFailure catch (e) {
+      await widget.authGate.refreshBiometricRequirement();
       if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      await widget.authGate.refreshBiometricRequirement();
+      if (mounted) {
+        setState(() => _error = 'Error inesperado al iniciar sesión.');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
