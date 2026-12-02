@@ -86,41 +86,10 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Future<String?> _askPasswordForStorage() async {
-    final ctrl = TextEditingController();
     final res = await showDialog<String?>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Guardar contraseña de respaldo'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'Opcional: ingresá tu contraseña para guardarla cifrada en el Keychain/Keystore y poder iniciar sesión con biometría incluso tras cerrar sesión.',
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: ctrl,
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Contraseña (opcional)',
-                border: OutlineInputBorder(),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Solo bloqueo local'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, ctrl.text),
-            child: const Text('Guardar'),
-          ),
-        ],
-      ),
+      builder: (_) => const _PasswordStorageDialog(),
     );
-    ctrl.dispose();
     return (res != null && res.isNotEmpty) ? res : null;
   }
 
@@ -202,6 +171,57 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _PasswordStorageDialog extends StatefulWidget {
+  const _PasswordStorageDialog();
+
+  @override
+  State<_PasswordStorageDialog> createState() => _PasswordStorageDialogState();
+}
+
+class _PasswordStorageDialogState extends State<_PasswordStorageDialog> {
+  final _ctrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Guardar contraseña de respaldo'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text(
+            'Opcional: ingresá tu contraseña para guardarla cifrada en el Keychain/Keystore y poder iniciar sesión con biometría incluso tras cerrar sesión.',
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _ctrl,
+            obscureText: true,
+            decoration: const InputDecoration(
+              labelText: 'Contraseña (opcional)',
+              border: OutlineInputBorder(),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, null),
+          child: const Text('Solo bloqueo local'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _ctrl.text),
+          child: const Text('Guardar'),
+        ),
+      ],
     );
   }
 }
